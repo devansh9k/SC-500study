@@ -1,0 +1,247 @@
+/* Tall portrait layout for a vertical 27-inch monitor
+   (about 1440x2560 or 2160x3840 CSS pixels).
+   Big-screen rules live in the portrait + min-height query.
+   Phones and landscape laptops keep the original column. */
+
+.sc-panel > summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: inherit;
+}
+
+.sc-panel > summary::-webkit-details-marker,
+.sc-panel > summary::marker {
+  display: none;
+  content: "";
+}
+
+.sc-panel-extra > summary {
+  display: none;
+}
+
+@media (orientation: portrait) and (min-height: 1800px) {
+  html {
+    font-size: clamp(20px, 0.95vh, 30px);
+  }
+
+  .sc-app {
+    width: 100%;
+    max-width: min(100ch, calc(100vw - 4rem));
+  }
+
+  .sc-header {
+    padding: 1rem 1.5rem;
+  }
+
+  .sc-header .display {
+    font-size: 1.7rem;
+  }
+
+  .sc-main {
+    max-width: 100ch;
+    padding-top: 1.35rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    padding-bottom: calc(7.5rem + env(safe-area-inset-bottom)) !important;
+  }
+
+  .sc-main p,
+  .sc-main li,
+  .sc-question,
+  .sc-card-text,
+  .sc-explain,
+  .sc-lead {
+    max-width: 90ch;
+  }
+
+  .sc-app .text-xs {
+    font-size: 0.92rem;
+    line-height: 1.35;
+  }
+
+  .sc-nav {
+    max-width: min(100ch, calc(100vw - 4rem));
+  }
+
+  .sc-nav a {
+    min-height: 4.75rem;
+    gap: 0.4rem;
+    font-size: 1.05rem;
+  }
+
+  .sc-nav svg {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  .sc-panel {
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    background: color-mix(in srgb, var(--card) 90%, transparent);
+    padding: 0.25rem 1.15rem 1rem;
+  }
+
+  .sc-panel > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 0.15rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .sc-panel > summary::after {
+    content: "Hide";
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .sc-panel:not([open]) {
+    padding-bottom: 0.25rem;
+  }
+
+  .sc-panel:not([open]) > summary::after {
+    content: "Show";
+  }
+
+  .sc-deck,
+  .sc-quiz,
+  .sc-note,
+  .sc-home,
+  .sc-topics {
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+    min-height: calc(100dvh - 14.5rem);
+    max-height: calc(100dvh - 14.5rem);
+    overflow: auto;
+  }
+
+  .sc-deck > *,
+  .sc-quiz > *,
+  .sc-note > *,
+  .sc-home > *,
+  .sc-topics > * {
+    margin-block: 0;
+  }
+
+  .sc-card {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 16rem;
+    margin-top: 0.25rem;
+    padding: 2.75rem 2.6rem;
+  }
+
+  .sc-card .mt-auto {
+    margin-top: 2rem;
+  }
+
+  .sc-card-text {
+    font-size: clamp(1.9rem, 2.8vh, 2.75rem);
+    line-height: 1.38;
+    letter-spacing: -0.02em;
+    max-width: 34em;
+  }
+
+  .sc-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 25;
+    padding: 0.85rem 0.1rem;
+    background: color-mix(in srgb, var(--background) 94%, transparent);
+    backdrop-filter: blur(14px);
+  }
+
+  button.sc-actions {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  button.sc-actions:disabled {
+    opacity: 0.55;
+  }
+
+  .sc-qprogress {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    padding: 0.35rem 0;
+    font-size: 1.15rem;
+    background: color-mix(in srgb, var(--background) 90%, transparent);
+  }
+
+  .sc-question {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    min-height: 8rem;
+    font-size: clamp(2rem, 3.1vh, 2.9rem);
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+  }
+
+  .sc-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .sc-choices > button {
+    min-height: 4.3rem;
+    padding: 1.05rem 1.3rem;
+    font-size: 1.28rem;
+    line-height: 1.4;
+  }
+
+  .sc-explain {
+    padding: 1.35rem 1.5rem;
+    font-size: 1.22rem;
+    line-height: 1.55;
+  }
+
+  .sc-setup {
+    max-width: 72ch;
+    padding-top: 2vh;
+  }
+
+  .sc-setup h1 {
+    font-size: 3.1rem;
+  }
+
+  .sc-setup button {
+    min-height: 3.35rem;
+    font-size: 1.12rem;
+  }
+
+  .sc-note .sc-lead {
+    font-size: clamp(1.5rem, 2.3vh, 2.05rem);
+    line-height: 1.45;
+  }
+
+  .sc-note-body > li {
+    padding: 1.05rem 1.25rem;
+    font-size: 1.22rem;
+    line-height: 1.55;
+  }
+
+  .sc-home h1 {
+    font-size: clamp(3.1rem, 5.2vh, 4.6rem);
+  }
+
+  .sc-home header p {
+    font-size: 1.28rem;
+  }
+
+  .sc-progress button {
+    padding: 1.35rem 1.4rem;
+  }
+
+  .sc-progress h2 {
+    font-size: 1.7rem;
+  }
+}
